@@ -934,7 +934,7 @@ Variants {
                                     id: wsPillMouse
                                     hoverEnabled: true
                                     anchors.fill: parent
-                                    onClicked: Quickshell.execDetached(["bash", "-c", "hyprctl dispatch focusmonitor " + barWindow.modelData.name + " && ~/.config/hypr/scripts/qs_manager.sh " + wsName])
+                                    onClicked: Quickshell.execDetached(["bash", "-c", "hyprctl dispatch \"L('focusmonitor " + barWindow.modelData.name + "')\" && ~/.config/hypr/scripts/qs_manager.sh " + wsName])
                                 }
                             }
                         }

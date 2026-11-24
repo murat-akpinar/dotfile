@@ -8,8 +8,8 @@
   "kbOptions": "grp:alt_shift_toggle",
   "monitors": [],
   "keybinds": [
-    {"type":"bind","mods":"ALT","key":"F4","dispatcher":"exec","command":"hyprctl dispatch killactive"},
-    {"type":"bind","mods":"$mainMod SHIFT_L","key":"F","dispatcher":"exec","command":"hyprctl dispatch togglefloating"},
+    {"type":"bind","mods":"ALT","key":"F4","dispatcher":"exec","command":"hyprctl dispatch \"L('killactive')\""},
+    {"type":"bind","mods":"$mainMod SHIFT_L","key":"F","dispatcher":"exec","command":"hyprctl dispatch \"L('togglefloating')\""},
     {"type":"binde","mods":"$mainMod SHIFT_L","key":"left","dispatcher":"resizeactive","command":"-50 0"},
     {"type":"binde","mods":"$mainMod SHIFT_L","key":"right","dispatcher":"resizeactive","command":"50 0"},
     {"type":"binde","mods":"$mainMod SHIFT_L","key":"up","dispatcher":"resizeactive","command":"0 -50"},

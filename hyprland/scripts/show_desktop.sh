@@ -35,13 +35,13 @@ restore() {
     local batch="" addr ws focused
     while IFS=$'\t' read -r addr ws; do
         [ -z "$addr" ] && continue
-        batch+="dispatch movetoworkspacesilent $ws,address:$addr;"
+        batch+="dispatch L('movetoworkspacesilent $ws,address:$addr');"
     done < "$STATE_FILE"
 
     [ -n "$batch" ] && hyprctl --batch "$batch" >/dev/null
 
     focused=$(cat "$STATE_DIR/focused" 2>/dev/null)
-    [ -n "$focused" ] && hyprctl dispatch focuswindow "address:$focused" >/dev/null
+    [ -n "$focused" ] && hyprctl dispatch "L('focuswindow address:$focused')" >/dev/null
 
     rm -f "$STATE_FILE" "$STATE_DIR/focused"
 }
@@ -73,7 +73,7 @@ minimize() {
     local addr
     while IFS=$'\t' read -r addr _; do
         [ -z "$addr" ] && continue
-        batch+="dispatch movetoworkspacesilent $SPECIAL,address:$addr;"
+        batch+="dispatch L('movetoworkspacesilent $SPECIAL,address:$addr');"
     done <<< "$rows"
 
     hyprctl --batch "$batch" >/dev/null

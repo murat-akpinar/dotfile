@@ -22,7 +22,7 @@ if [[ "$ACTION" =~ ^[0-9]+$ ]]; then
     WS=$(( $(hyprctl activeworkspace -j | jq '.monitorID') * 10 + ACTION ))
     CMD="workspace $WS"
     [[ "$TARGET" == "move" ]] && CMD="movetoworkspace $WS"
-    hyprctl --batch "dispatch $CMD" >/dev/null 2>&1
+    hyprctl dispatch "L('$CMD')" >/dev/null 2>&1
     exit 0
 fi
 
