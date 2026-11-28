@@ -11,6 +11,7 @@
 | `garuda-linux/` | Garuda Linux / KDE'ye özel ayarlar |
 | `hyprland/` | Hyprland masaüstü ortamına özel ayarlar |
 | `tmux/` | tmux yapılandırması ve tek akorlu kısayollar (fish bind taşımaları dahil) |
+| `tlp/` | TLP pil/güç ayarları (ThinkPad şarj eşiği %75-80, CPU profilleri) |
 | `docs/` | Notlar ve tek satırlık scriptler |
 
 ## Hyprland Kısayolları
