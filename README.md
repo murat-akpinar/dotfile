@@ -17,9 +17,8 @@
 
 `SUPER` = `$mainMod`. Vim yönleri: `H` sol, `J` aşağı, `K` yukarı, `L` sağ.
 
-> **Not:** Kısayollar `hyprland/settings.json` içindeki `keybinds` dizisinden üretilir.
-> `hyprland/config/keybindings.conf` **otomatik üretilen** bir dosyadır — elle düzenlenirse
-> `scripts/settings_watcher.sh` bir sonraki çalışmasında üzerine yazar.
+> **Not:** Kısayollar doğrudan `hyprland/config/keybinds.lua` içinde tanımlı (Serpantinum v2).
+> Kurulum ve dosya yerleri için `hyprland/README.md`.
 
 ### Pencere Yönetimi
 | Kısayol | İşlem |
@@ -30,6 +29,9 @@
 | `SUPER + SHIFT + H/J/K/L` | Pencereyi boyutlandır (50px adım, basılı tutulabilir) |
 | `SUPER + Q` | Pencereyi kapat |
 | `SUPER + TAB` | Diğer monitöre geç |
+| `SUPER + ALT + ← / → / ↑ / ↓` | Odağı taşı |
+| `ALT + SPACE` | Pencereyi float yap (%60, ortala) |
+| `SUPER + D` | Masaüstünü göster / geri getir |
 | `SUPER + sol tık sürükle` | Pencereyi taşı |
 | `SUPER + sağ tık sürükle` | Pencereyi boyutlandır |
 
@@ -40,8 +42,8 @@
 ### Çalışma Alanları
 | Kısayol | İşlem |
 | --- | --- |
-| `SUPER + 1…0` | Çalışma alanına geç (1-10) |
-| `SUPER + SHIFT + 1…0` | Pencereyi çalışma alanına taşı |
+| `SUPER + 1…4` | Çalışma alanına geç (1-4) |
+| `SUPER + SHIFT + 1…4` | Pencereyi çalışma alanına taşı |
 | `3 parmak yatay kaydırma` | Çalışma alanları arasında geçiş |
 
 ### Uygulamalar
@@ -52,21 +54,20 @@
 | `SUPER + E` | Dosya yöneticisi (nautilus) |
 | `SUPER + C` | VS Code |
 | `SUPER + I` | Uygulama başlatıcı |
-| `SUPER + R` | Hyprland yapılandırmasını yeniden yükle |
+| `SUPER + R` | Shell'i yeniden yükle |
 
-### Quickshell Panelleri
+### Serpantinum Panelleri
 | Kısayol | İşlem |
 | --- | --- |
 | `SUPER + M` | Müzik |
-| `SUPER + B` | Batarya |
+| `SUPER + B` | Sistem paneli (batarya dahil) |
 | `SUPER + W` | Duvar kağıdı seçici |
 | `SUPER + S` | Takvim |
 | `SUPER + N` | Ağ |
 | `SUPER + V` | Pano geçmişi |
-| `SUPER + P` | Filmler |
 | `SUPER + H` | Yardım / kılavuz |
 | `SUPER + SHIFT + S` | Ayarlar |
-| `SUPER + SHIFT + T` | Odak zamanlayıcı |
+| `SUPER + SHIFT + T` | Kılavuz (odak zamanlayıcı burada) |
 
 ### Ekran Görüntüsü
 | Kısayol | İşlem |
