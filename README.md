@@ -175,48 +175,33 @@ wayou.vscode-todo-highlight
 
 ## Claude Code Plugin / Skill Listesi
 
-### Hazır gelenler (kurulum yok)
-| Komut | İşlem |
-| --- | --- |
-| `/code-review` | Diff veya PR review, `--fix` ile düzeltir |
-| `/security-review` | Değişen koddaki güvenlik açıkları |
-| `/simplify` | Değişen kodu sadeleştirir |
-| `/init` | Projeye CLAUDE.md oluşturur |
-| `/loop`, `/schedule` | Tekrarlı / zamanlanmış görev |
-
-### Olmazsa olmaz
-| Plugin | İşlem |
-| --- | --- |
-| `rust-analyzer-lsp` | Rust derleme hataları ve tipleri Claude'a görünür |
-| `gopls-lsp` | Go için aynısı (imaj taramaz, dil sunucusu) |
-| `context7` | Kütüphanelerin güncel dokümanı (uzak MCP, local sunucu yok) |
-| `commit-commands` | `/commit`, `/commit-push-pr`, `/clean_gone` |
-| `pr-review-toolkit` | Derin PR review: sessiz hata, test kapsamı, tip tasarımı |
-| `claude-security` | Tüm repo güvenlik taraması |
-| `security-guidance` | Kod yazarken güvenlik uyarısı (hook) |
-
-### Çok faydalı
-| Plugin | İşlem |
-| --- | --- |
-| `hookify` | Riskli komutlara kural (`push --force`, `kubectl delete`...) |
-| `github` | Issue / PR / Actions logları (MCP, token ister) |
-| `claude-md-management` | CLAUDE.md dosyalarını güncel tutar |
-| `ponytail` | Over-engineering freni. **superpowers ile birlikte kullanma** |
-
-### Duruma göre
-| Plugin | Ne zaman |
-| --- | --- |
-| `feature-dev` | Büyük, çok dosyalı özellik geliştirme |
-| `mattpocock-skills` | tdd, diagnosing-bugs, grilling skill'leri |
-| `claude-code-setup` | Yeni projede bir kez otomasyon önerisi almak için |
-| `skill-creator` | Kendi skill'ini yazarken |
-| `terraform` / `playwright` | IaC'ye geçince / frontend tarayıcı testi |
-
-### Gereksiz / çakışan
-- `code-simplifier` → hazır `/simplify` aynı işi yapıyor
-- `code-review` (anthropic-plugin-directory) → hazır `/code-review` ile aynı
-- `superpowers` + `ponytail` + `caveman` → üçü de her oturuma kural basıyor, birini seç
-- `taste-skill` → landing page tasarımı, altyapı projeleri için gereksiz
+| Ad | Tür | İşlem | Öncelik |
+| --- | --- | --- | --- |
+| `/code-review` | hazır | Diff/PR review, `--fix` ile düzeltir | Hazır |
+| `/security-review` | hazır | Değişen koddaki güvenlik açıkları | Hazır |
+| `/simplify` | hazır | Değişen kodu sadeleştirir | Hazır |
+| `/init` | hazır | Projeye CLAUDE.md oluşturur | Hazır |
+| `/loop`, `/schedule` | hazır | Tekrarlı / zamanlanmış görev | Hazır |
+| `rust-analyzer-lsp` | plugin | Rust hataları ve tipleri Claude'a görünür | Şart |
+| `gopls-lsp` | plugin | Go dil sunucusu (imaj taramaz) | Şart |
+| `context7` | MCP | Kütüphanelerin güncel dokümanı (uzak, local sunucu yok) | Şart |
+| `commit-commands` | plugin | `/commit`, `/commit-push-pr`, `/clean_gone` | Şart |
+| `pr-review-toolkit` | plugin | Derin PR review: sessiz hata, test kapsamı, tip tasarımı | Şart |
+| `claude-security` | plugin | Tüm repo güvenlik taraması | Şart |
+| `security-guidance` | plugin | Kod yazarken güvenlik uyarısı (hook) | Şart |
+| `hookify` | plugin | Riskli komutlara kural (`push --force`, `kubectl delete`) | Faydalı |
+| `github` | MCP | Issue / PR / Actions logları (token ister) | Faydalı |
+| `claude-md-management` | plugin | CLAUDE.md dosyalarını güncel tutar | Faydalı |
+| `ponytail` | plugin | Over-engineering freni | Faydalı |
+| `feature-dev` | plugin | Büyük, çok dosyalı özellik geliştirme | Duruma göre |
+| `mattpocock-skills` | plugin | tdd, diagnosing-bugs, grilling | Duruma göre |
+| `claude-code-setup` | plugin | Yeni projede bir kez otomasyon önerisi | Duruma göre |
+| `skill-creator` | plugin | Kendi skill'ini yazarken | Duruma göre |
+| `terraform` / `playwright` | plugin | IaC / frontend tarayıcı testi | Duruma göre |
+| `superpowers`, `caveman` | plugin | Davranış kuralı, ponytail ile çakışır | Gereksiz |
+| `code-simplifier` | plugin | `/simplify` ile aynı | Gereksiz |
+| `code-review` (directory) | plugin | `/code-review` ile aynı | Gereksiz |
+| `taste-skill` | plugin | Landing page tasarımı | Gereksiz |
 
 ### Kurulum
 ```bash
