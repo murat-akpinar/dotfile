@@ -172,3 +172,81 @@ wayou.vscode-todo-highlight
 | `Alt + C`          | Todo'yu iptal edildi olarak işaretle |
 | `Alt + S`          | Todo'yu başlat                       |
 ```
+
+## Claude Code Plugin / Skill Listesi
+
+### Hazır gelenler (kurulum yok)
+| Komut | İşlem |
+| --- | --- |
+| `/code-review` | Diff veya PR review, `--fix` ile düzeltir |
+| `/security-review` | Değişen koddaki güvenlik açıkları |
+| `/simplify` | Değişen kodu sadeleştirir |
+| `/init` | Projeye CLAUDE.md oluşturur |
+| `/loop`, `/schedule` | Tekrarlı / zamanlanmış görev |
+
+### Olmazsa olmaz
+| Plugin | İşlem |
+| --- | --- |
+| `rust-analyzer-lsp` | Rust derleme hataları ve tipleri Claude'a görünür |
+| `gopls-lsp` | Go için aynısı (imaj taramaz, dil sunucusu) |
+| `context7` | Kütüphanelerin güncel dokümanı (uzak MCP, local sunucu yok) |
+| `commit-commands` | `/commit`, `/commit-push-pr`, `/clean_gone` |
+| `pr-review-toolkit` | Derin PR review: sessiz hata, test kapsamı, tip tasarımı |
+| `claude-security` | Tüm repo güvenlik taraması |
+| `security-guidance` | Kod yazarken güvenlik uyarısı (hook) |
+
+### Çok faydalı
+| Plugin | İşlem |
+| --- | --- |
+| `hookify` | Riskli komutlara kural (`push --force`, `kubectl delete`...) |
+| `github` | Issue / PR / Actions logları (MCP, token ister) |
+| `claude-md-management` | CLAUDE.md dosyalarını güncel tutar |
+| `ponytail` | Over-engineering freni. **superpowers ile birlikte kullanma** |
+
+### Duruma göre
+| Plugin | Ne zaman |
+| --- | --- |
+| `feature-dev` | Büyük, çok dosyalı özellik geliştirme |
+| `mattpocock-skills` | tdd, diagnosing-bugs, grilling skill'leri |
+| `claude-code-setup` | Yeni projede bir kez otomasyon önerisi almak için |
+| `skill-creator` | Kendi skill'ini yazarken |
+| `terraform` / `playwright` | IaC'ye geçince / frontend tarayıcı testi |
+
+### Gereksiz / çakışan
+- `code-simplifier` → hazır `/simplify` aynı işi yapıyor
+- `code-review` (anthropic-plugin-directory) → hazır `/code-review` ile aynı
+- `superpowers` + `ponytail` + `caveman` → üçü de her oturuma kural basıyor, birini seç
+- `taste-skill` → landing page tasarımı, altyapı projeleri için gereksiz
+
+### Kurulum
+```bash
+# Resmi marketplace (claude-plugins-official, varsayılan ekli)
+for p in rust-analyzer-lsp gopls-lsp context7 commit-commands pr-review-toolkit \
+         claude-security security-guidance hookify github claude-md-management \
+         feature-dev mattpocock-skills claude-code-setup skill-creator; do
+  claude plugin install $p@claude-plugins-official
+done
+
+# Üçüncü parti (GitHub marketplace)
+claude plugin marketplace add DietrichGebert/ponytail
+claude plugin install ponytail@ponytail
+
+# LSP plugin'leri sadece köprü, asıl binary'ler ayrıca lazım
+sudo pacman -S rust-analyzer gopls
+
+# github MCP token (fish). Not: fish_variables'a düz metin yazılır, repoya girmesin
+set -Ux GITHUB_PERSONAL_ACCESS_TOKEN (gh auth token)
+
+# claude-security ayarı (Claude Code içinde)
+# /plugin configure claude-security@claude-plugins-official
+```
+Kurduktan sonra Claude Code içinde `/reload-plugins` (env değişkeni için Claude'u yeniden başlat).
+
+```bash
+claude plugin list                                  # kurulu olanlar
+claude plugin uninstall <isim>@<marketplace>        # kaldır
+claude plugin disable <isim>@<marketplace>          # silmeden kapat
+```
+
+> **Not:** Claude Code CachyOS reposundan (pacman) kuruluysa `claude update` çalışmaz,
+> wrapper `DISABLE_UPDATES=1` set ediyor. Güncelleme `sudo pacman -Syu` ile gelir.
