@@ -173,24 +173,33 @@ wayou.vscode-todo-highlight
 | `Alt + S`          | Todo'yu başlat                       |
 ```
 
-## Claude Code Plugin / Skill Listesi
+## Claude Code Hazır Komutlar
+
+Plugin değil, Claude Code ile gelir. Kurulum yok, kaldırılamaz, Claude Code ile güncellenir.
+
+| Komut | Ne zaman | Ne yapar |
+| --- | --- | --- |
+| `/init` | Projede ilk kez Claude açınca | Repoyu tarar, CLAUDE.md oluşturur (build/test komutları, yapı) |
+| `/simplify` | Kod yazdıktan sonra | Değişen kodu (git diff) sadeleştirir, düzeltmeyi dosyaya uygular. Bug aramaz |
+| `/code-review` | Commit/PR öncesi | Değişen kodda bug arar. `/code-review high`, `/code-review 42` (PR no), `--fix` ile düzeltir |
+| `/security-review` | Commit/PR öncesi | Değişen kodda güvenlik açığı arar (injection, secret, yetki) |
+| `/loop`, `/schedule` | Tekrarlı iş | `/loop 5m <komut>` oturum içinde, `/schedule` bulutta zamanlı |
+
+Sıra: kodu yaz → `/simplify` → `/code-review` → `/security-review` → `/commit`
+
+> `/simplify` dosyaları değiştirir, öncesinde commit at ki `git diff` ile görüp geri alabilesin.
+
+## Claude Code Plugin Listesi
 
 | Ad | Tür | İşlem | Öncelik |
 | --- | --- | --- | --- |
-| `/code-review` | hazır | Diff/PR review, `--fix` ile düzeltir | Hazır |
-| `/security-review` | hazır | Değişen koddaki güvenlik açıkları | Hazır |
-| `/simplify` | hazır | Değişen kodu sadeleştirir | Hazır |
-| `/init` | hazır | Projeye CLAUDE.md oluşturur | Hazır |
-| `/loop`, `/schedule` | hazır | Tekrarlı / zamanlanmış görev | Hazır |
 | `rust-analyzer-lsp` | plugin | Rust hataları ve tipleri Claude'a görünür | Şart |
 | `gopls-lsp` | plugin | Go dil sunucusu (imaj taramaz) | Şart |
-| `context7` | MCP | Kütüphanelerin güncel dokümanı (uzak, local sunucu yok) | Şart |
 | `commit-commands` | plugin | `/commit`, `/commit-push-pr`, `/clean_gone` | Şart |
 | `pr-review-toolkit` | plugin | Derin PR review: sessiz hata, test kapsamı, tip tasarımı | Şart |
 | `claude-security` | plugin | Tüm repo güvenlik taraması | Şart |
 | `security-guidance` | plugin | Kod yazarken güvenlik uyarısı (hook) | Şart |
 | `hookify` | plugin | Riskli komutlara kural (`push --force`, `kubectl delete`) | Faydalı |
-| `github` | MCP | Issue / PR / Actions logları (token ister) | Faydalı |
 | `claude-md-management` | plugin | CLAUDE.md dosyalarını güncel tutar | Faydalı |
 | `ponytail` | plugin | Over-engineering freni | Faydalı |
 | `feature-dev` | plugin | Büyük, çok dosyalı özellik geliştirme | Duruma göre |
@@ -205,8 +214,8 @@ wayou.vscode-todo-highlight
 ### Kurulum
 ```bash
 # Resmi marketplace (claude-plugins-official, varsayılan ekli)
-for p in rust-analyzer-lsp gopls-lsp context7 commit-commands pr-review-toolkit \
-         claude-security security-guidance hookify github claude-md-management \
+for p in rust-analyzer-lsp gopls-lsp commit-commands pr-review-toolkit \
+         claude-security security-guidance hookify claude-md-management \
          feature-dev mattpocock-skills claude-code-setup skill-creator; do
   claude plugin install $p@claude-plugins-official
 done
@@ -217,9 +226,6 @@ claude plugin install ponytail@ponytail
 
 # LSP plugin'leri sadece köprü, asıl binary'ler ayrıca lazım
 sudo pacman -S rust-analyzer gopls
-
-# github MCP token (fish). Not: fish_variables'a düz metin yazılır, repoya girmesin
-set -Ux GITHUB_PERSONAL_ACCESS_TOKEN (gh auth token)
 
 # claude-security ayarı (Claude Code içinde)
 # /plugin configure claude-security@claude-plugins-official
