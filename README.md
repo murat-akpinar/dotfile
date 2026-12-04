@@ -207,7 +207,6 @@ Bu PC'de kurulu olanların birebir listesi.
 | `feature-dev` | plugin | Büyük, çok dosyalı özellik geliştirme | Duruma göre |
 | `mattpocock-skills` | plugin | tdd, diagnosing-bugs, grilling | Duruma göre |
 | `claude-code-setup` | plugin | Yeni projede bir kez otomasyon önerisi | Duruma göre |
-| `skill-creator` | plugin | Kendi skill'ini yazarken | Duruma göre |
 | `frontend-design` | plugin | Arayüz yaparken tasarım yönlendirmesi | Duruma göre |
 
 ### Kurulum
@@ -215,7 +214,7 @@ Bu PC'de kurulu olanların birebir listesi.
 # Resmi marketplace (claude-plugins-official, varsayılan ekli)
 for p in rust-analyzer-lsp gopls-lsp commit-commands pr-review-toolkit \
          claude-security security-guidance hookify claude-md-management \
-         feature-dev mattpocock-skills claude-code-setup skill-creator \
+         feature-dev mattpocock-skills claude-code-setup \
          frontend-design; do
   claude plugin install $p@claude-plugins-official
 done
