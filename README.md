@@ -191,6 +191,8 @@ Sıra: kodu yaz → `/simplify` → `/code-review` → `/security-review` → `/
 
 ## Claude Code Plugin Listesi
 
+Bu PC'de kurulu olanların birebir listesi.
+
 | Ad | Tür | İşlem | Öncelik |
 | --- | --- | --- | --- |
 | `rust-analyzer-lsp` | plugin | Rust hataları ve tipleri Claude'a görünür | Şart |
@@ -206,17 +208,15 @@ Sıra: kodu yaz → `/simplify` → `/code-review` → `/security-review` → `/
 | `mattpocock-skills` | plugin | tdd, diagnosing-bugs, grilling | Duruma göre |
 | `claude-code-setup` | plugin | Yeni projede bir kez otomasyon önerisi | Duruma göre |
 | `skill-creator` | plugin | Kendi skill'ini yazarken | Duruma göre |
-| `terraform` / `playwright` | plugin | IaC / frontend tarayıcı testi | Duruma göre |
-| `code-simplifier` | plugin | `/simplify` ile aynı | Gereksiz |
-| `code-review` (directory) | plugin | `/code-review` ile aynı | Gereksiz |
-| `taste-skill` | plugin | Landing page tasarımı | Gereksiz |
+| `frontend-design` | plugin | Arayüz yaparken tasarım yönlendirmesi | Duruma göre |
 
 ### Kurulum
 ```bash
 # Resmi marketplace (claude-plugins-official, varsayılan ekli)
 for p in rust-analyzer-lsp gopls-lsp commit-commands pr-review-toolkit \
          claude-security security-guidance hookify claude-md-management \
-         feature-dev mattpocock-skills claude-code-setup skill-creator; do
+         feature-dev mattpocock-skills claude-code-setup skill-creator \
+         frontend-design; do
   claude plugin install $p@claude-plugins-official
 done
 
@@ -230,7 +230,7 @@ sudo pacman -S rust-analyzer gopls
 # claude-security ayarı (Claude Code içinde)
 # /plugin configure claude-security@claude-plugins-official
 ```
-Kurduktan sonra Claude Code içinde `/reload-plugins` (env değişkeni için Claude'u yeniden başlat).
+Kurduktan sonra Claude Code içinde `/reload-plugins`.
 
 ```bash
 claude plugin list                                  # kurulu olanlar
