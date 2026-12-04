@@ -198,7 +198,6 @@ wayou.vscode-todo-highlight
 | `claude-code-setup` | plugin | Yeni projede bir kez otomasyon önerisi | Duruma göre |
 | `skill-creator` | plugin | Kendi skill'ini yazarken | Duruma göre |
 | `terraform` / `playwright` | plugin | IaC / frontend tarayıcı testi | Duruma göre |
-| `superpowers`, `caveman` | plugin | Davranış kuralı, ponytail ile çakışır | Gereksiz |
 | `code-simplifier` | plugin | `/simplify` ile aynı | Gereksiz |
 | `code-review` (directory) | plugin | `/code-review` ile aynı | Gereksiz |
 | `taste-skill` | plugin | Landing page tasarımı | Gereksiz |
