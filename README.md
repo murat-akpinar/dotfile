@@ -201,6 +201,7 @@ Bu PC'de kurulu olanların birebir listesi.
 | `pr-review-toolkit` | plugin | Derin PR review: sessiz hata, test kapsamı, tip tasarımı | Şart |
 | `claude-security` | plugin | Tüm repo güvenlik taraması | Şart |
 | `security-guidance` | plugin | Kod yazarken güvenlik uyarısı (hook) | Şart |
+| `security-audit` | skill | Güvenlik sorularına rehberlik, istenirse tam audit/pentest raporu (`~/.claude/skills`) | Duruma göre |
 | `hookify` | plugin | Riskli komutlara kural (`push --force`, `kubectl delete`) | Faydalı |
 | `claude-md-management` | plugin | CLAUDE.md dosyalarını güncel tutar | Faydalı |
 | `ponytail` | plugin | Over-engineering freni | Faydalı |
