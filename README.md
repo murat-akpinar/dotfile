@@ -239,5 +239,15 @@ claude plugin uninstall <isim>@<marketplace>        # kaldır
 claude plugin disable <isim>@<marketplace>          # silmeden kapat
 ```
 
+### İleride bakılacak (kurulu değil)
+
+- [skills.sh](https://www.skills.sh/): Vercel'in skill dizini ve sıralaması. Kurulum: `npx skills add <owner/repo>`
+- `find-skills`: Yapılacak işi anlatırsın, skills.sh'de uygun skill'i bulur ve kurar
+  ([rehber](https://guides.yasinarsal.com/skill-bulan-skill-find-skills-kurulum-rehberi)). Node 22.20 veya üstü gerekir.
+  ```bash
+  npx skills add vercel-labs/skills --skill find-skills -g -a claude-code
+  ```
+  Üçüncü parti skill'i kurmadan önce `SKILL.md` dosyasını oku. Kurulum sayısının yüksek olması güvenilir olduğunu göstermez.
+
 > **Not:** Claude Code CachyOS reposundan (pacman) kuruluysa `claude update` çalışmaz,
 > wrapper `DISABLE_UPDATES=1` set ediyor. Güncelleme `sudo pacman -Syu` ile gelir.
