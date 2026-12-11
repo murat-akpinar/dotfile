@@ -54,8 +54,9 @@ print("   " + " | ".join(done))
 PY
 herdr-app check "$APP/mods/bettr-spaces" >/dev/null || { echo "  the mod did not load"; exit 1; }
 
-echo "4/5 layout, fonts and keys"
+echo "4/5 layout, theme, fonts and keys"
 cp "$HERE/layouts/murat.json" "$APP/layouts/murat.json"
+mkdir -p "$APP/themes" && cp "$HERE/themes/catppuccin-mocha.json" "$APP/themes/"
 python3 - "$APP" <<'PY'
 import sys, json, pathlib
 app = pathlib.Path(sys.argv[1])
@@ -63,7 +64,7 @@ app = pathlib.Path(sys.argv[1])
 FONT = "CaskaydiaMono Nerd Font Mono"   # not installed? Herdr falls back to its own default
 f = app / "settings.json"
 d = json.loads(f.read_text()) if f.exists() else {}
-d.update({"font": FONT, "ui_font": FONT})
+d.update({"font": FONT, "ui_font": FONT, "theme": "catppuccin-mocha"})
 f.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
 
 # cmd-* only works on macOS; these are the Linux/Windows equivalents. A key you already use is left alone.

@@ -1,7 +1,7 @@
 # Herdr — the "murat" layout
 
 A [Herdr](https://herdr.dev) window layout whose sidebar is one tree of
-machine → space → that space's terminals, with everything set in Cascadia Nerd Font Mono.
+machine → space → that space's terminals, with everything set in Cascadia Nerd Font Mono and the Catppuccin Mocha colours (`themes/catppuccin-mocha.json`).
 
 ## What this is made of
 
@@ -73,7 +73,7 @@ without it Herdr falls back to its own default and the layout still works.
 | 1 | Fetch herdr-plugins, run its `install.mjs` → `cc-*` mods + `command-center` layout |
 | 2 | Fetch bettr, take **only** `mods/bettr-spaces` |
 | 3 | Apply the two patches, then `herdr-app check` the mod |
-| 4 | Install `layouts/murat.json`, set `font`/`ui_font`, add the `ctrl-alt-*` keys |
+| 4 | Install `layouts/murat.json` and `themes/catppuccin-mocha.json`, set `font`/`ui_font`/`theme`, add the `ctrl-alt-*` keys |
 | 5 | Switch to the `murat` layout |
 
 Step 1 deliberately does not pass `--hooks`: that adds a global Stop hook to `~/.claude/CLAUDE.md`

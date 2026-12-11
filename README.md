@@ -12,7 +12,7 @@
 | `hyprland/` | Hyprland masaüstü ortamına özel ayarlar |
 | `tmux/` | tmux yapılandırması ve tek akorlu kısayollar (fish bind taşımaları dahil) |
 | `tlp/` | TLP pil/güç ayarları (ThinkPad şarj eşiği %75-80, CPU profilleri) |
-| `herdr/` | Herdr pencere düzeni — space → terminal ağacı olan sol menü, Cascadia fontu (`install.sh` ile kurulur) |
+| `herdr/` | Herdr pencere düzeni — space → terminal ağacı olan sol menü, Cascadia fontu, Catppuccin Mocha renkleri (`install.sh` ile kurulur) |
 | `docs/` | Notlar ve tek satırlık scriptler |
 
 ## Hyprland Kısayolları
