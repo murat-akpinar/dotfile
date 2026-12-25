@@ -192,7 +192,7 @@ Sıra: kodu yaz → `/simplify` → `/code-review` → `/security-review` → `/
 
 ## Claude Code Plugin Listesi
 
-Bu PC'de kurulu olanların birebir listesi (2026-12-26).
+Bu PC'de kurulu olanların birebir listesi (2026-12-26); tek istisna `caveman`, henüz kurulu değil.
 
 Kurulu ama kapalı: `gopls-lsp`, `commit-commands`, `pr-review-toolkit`, `claude-md-management`, `claude-code-setup`, `frontend-design`. Açmak için `claude plugin enable <isim>@<marketplace>`.
 
@@ -208,6 +208,7 @@ Kurulu ama kapalı: `gopls-lsp`, `commit-commands`, `pr-review-toolkit`, `claude
 | `hookify` | plugin | Riskli komutlara kural (`push --force`, `kubectl delete`) | Faydalı |
 | `claude-md-management` | plugin | CLAUDE.md dosyalarını güncel tutar | Faydalı |
 | `ponytail` | plugin | Over-engineering freni | Faydalı |
+| `caveman` | plugin | Kısa cevap, token tasarrufu; kodu değil konuşmayı etkiler. "normal mode" ponytail'i de kapatır (**kurulu değil**) | Duruma göre |
 | `superpowers` | plugin | Beyin fırtınası → plan → uygulama akışı, TDD ve hata ayıklama disiplini | Duruma göre |
 | `feature-dev` | plugin | Büyük, çok dosyalı özellik geliştirme | Duruma göre |
 | `mattpocock-skills` | plugin | tdd, diagnosing-bugs, grilling | Duruma göre |
@@ -227,6 +228,10 @@ done
 # Üçüncü parti (GitHub marketplace)
 claude plugin marketplace add DietrichGebert/ponytail
 claude plugin install ponytail@ponytail
+
+# İsteğe bağlı, bu PC'de kurulu değil
+# claude plugin marketplace add JuliusBrussee/caveman
+# claude plugin install caveman@caveman
 
 # Anthropic Directory (Claude Code ile gelir, marketplace eklemek gerekmez)
 claude plugin install superpowers@anthropic-plugin-directory
@@ -260,11 +265,6 @@ Elle kurulmaz, claude.ai hesabından `~/.claude/skills/synced` altına kendiliğ
   ```
   Üçüncü parti skill'i kurmadan önce `SKILL.md` dosyasını oku. Kurulum sayısının yüksek olması güvenilir olduğunu göstermez.
 
-- [caveman](https://github.com/JuliusBrussee/caveman): Cevapları kısaltır, token tasarrufu sağlar. Kodu değil konuşmayı etkiler, ponytail ile birlikte kullanılabilir. "normal mode" ikisini de kapatır.
-  ```bash
-  claude plugin marketplace add JuliusBrussee/caveman
-  claude plugin install caveman@caveman
-  ```
 
 > **Not:** Claude Code CachyOS reposundan (pacman) kuruluysa `claude update` çalışmaz,
 > wrapper `DISABLE_UPDATES=1` set ediyor. Güncelleme `sudo pacman -Syu` ile gelir.
