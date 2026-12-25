@@ -192,7 +192,9 @@ Sıra: kodu yaz → `/simplify` → `/code-review` → `/security-review` → `/
 
 ## Claude Code Plugin Listesi
 
-Bu PC'de kurulu olanların birebir listesi.
+Bu PC'de kurulu olanların birebir listesi (2026-12-26).
+
+Kurulu ama kapalı: `gopls-lsp`, `commit-commands`, `pr-review-toolkit`, `claude-md-management`, `claude-code-setup`, `frontend-design`. Açmak için `claude plugin enable <isim>@<marketplace>`.
 
 | Ad | Tür | İşlem | Öncelik |
 | --- | --- | --- | --- |
@@ -206,6 +208,7 @@ Bu PC'de kurulu olanların birebir listesi.
 | `hookify` | plugin | Riskli komutlara kural (`push --force`, `kubectl delete`) | Faydalı |
 | `claude-md-management` | plugin | CLAUDE.md dosyalarını güncel tutar | Faydalı |
 | `ponytail` | plugin | Over-engineering freni | Faydalı |
+| `superpowers` | plugin | Beyin fırtınası → plan → uygulama akışı, TDD ve hata ayıklama disiplini | Duruma göre |
 | `feature-dev` | plugin | Büyük, çok dosyalı özellik geliştirme | Duruma göre |
 | `mattpocock-skills` | plugin | tdd, diagnosing-bugs, grilling | Duruma göre |
 | `claude-code-setup` | plugin | Yeni projede bir kez otomasyon önerisi | Duruma göre |
@@ -225,6 +228,9 @@ done
 claude plugin marketplace add DietrichGebert/ponytail
 claude plugin install ponytail@ponytail
 
+# Anthropic Directory (Claude Code ile gelir, marketplace eklemek gerekmez)
+claude plugin install superpowers@anthropic-plugin-directory
+
 # LSP plugin'leri sadece köprü, asıl binary'ler ayrıca lazım
 sudo pacman -S rust-analyzer gopls
 
@@ -239,6 +245,11 @@ claude plugin uninstall <isim>@<marketplace>        # kaldır
 claude plugin disable <isim>@<marketplace>          # silmeden kapat
 ```
 
+### claude.ai'dan eşitlenen skill'ler
+
+Elle kurulmaz, claude.ai hesabından `~/.claude/skills/synced` altına kendiliğinden gelir:
+`docs`, `docx`, `pdf`, `pptx`, `xlsx`, `google-workspace`, `deep-research`, `skill-creator`, `morning`, `import-memory`, `built-in-browser`, `chrome-browser`, `computer-use`, `android-widget-builder`, `iphone-widget-builder`
+
 ### İleride bakılacak (kurulu değil)
 
 - [skills.sh](https://www.skills.sh/): Vercel'in skill dizini ve sıralaması. Kurulum: `npx skills add <owner/repo>`
@@ -248,6 +259,12 @@ claude plugin disable <isim>@<marketplace>          # silmeden kapat
   npx skills add vercel-labs/skills --skill find-skills -g -a claude-code
   ```
   Üçüncü parti skill'i kurmadan önce `SKILL.md` dosyasını oku. Kurulum sayısının yüksek olması güvenilir olduğunu göstermez.
+
+- [caveman](https://github.com/JuliusBrussee/caveman): Cevapları kısaltır, token tasarrufu sağlar. Kodu değil konuşmayı etkiler, ponytail ile birlikte kullanılabilir. "normal mode" ikisini de kapatır.
+  ```bash
+  claude plugin marketplace add JuliusBrussee/caveman
+  claude plugin install caveman@caveman
+  ```
 
 > **Not:** Claude Code CachyOS reposundan (pacman) kuruluysa `claude update` çalışmaz,
 > wrapper `DISABLE_UPDATES=1` set ediyor. Güncelleme `sudo pacman -Syu` ile gelir.
