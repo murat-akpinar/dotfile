@@ -190,38 +190,41 @@ Sıra: kodu yaz → `/simplify` → `/code-review` → `/security-review` → `/
 
 > `/simplify` dosyaları değiştirir, öncesinde commit at ki `git diff` ile görüp geri alabilesin.
 
+## RuleForge
+
+[RuleForge](https://github.com/murat-akpinar/RuleForge): Yeni projeye Claude Code ile başlarken kopyaladığım şablon. İş akışı, güvenlik ve test kuralları, hook'lar ve ajanlar içinde gelir; bu yüzden aşağıdaki plugin listesi kısa.
+
+```bash
+git clone https://github.com/murat-akpinar/RuleForge.git
+mkdir -p ~/yeni-projem && cp -r RuleForge/template/. ~/yeni-projem/
+cd ~/yeni-projem && claude
+```
+
 ## Claude Code Plugin Listesi
 
 Bu PC'de kurulu olanların birebir listesi (2026-12-26); tek istisna `caveman`, henüz kurulu değil.
 
-Kurulu ama kapalı: `gopls-lsp`, `commit-commands`, `pr-review-toolkit`, `claude-md-management`, `claude-code-setup`, `frontend-design`. Açmak için `claude plugin enable <isim>@<marketplace>`.
+Kurulu ama kapalı: `gopls-lsp`, `commit-commands`. Açmak için `claude plugin enable <isim>@<marketplace>`.
 
 | Ad | Tür | İşlem | Öncelik |
 | --- | --- | --- | --- |
 | `rust-analyzer-lsp` | plugin | Rust hataları ve tipleri Claude'a görünür | Şart |
 | `gopls-lsp` | plugin | Go dil sunucusu (imaj taramaz) | Şart |
 | `commit-commands` | plugin | `/commit`, `/commit-push-pr`, `/clean_gone` | Şart |
-| `pr-review-toolkit` | plugin | Derin PR review: sessiz hata, test kapsamı, tip tasarımı | Şart |
 | `claude-security` | plugin | Tüm repo güvenlik taraması | Şart |
 | `security-guidance` | plugin | Kod yazarken güvenlik uyarısı (hook) | Şart |
 | `security-audit` | skill | Güvenlik sorularına rehberlik, istenirse tam audit/pentest raporu (`~/.claude/skills`) | Duruma göre |
-| `hookify` | plugin | Riskli komutlara kural (`push --force`, `kubectl delete`) | Faydalı |
-| `claude-md-management` | plugin | CLAUDE.md dosyalarını güncel tutar | Faydalı |
 | `ponytail` | plugin | Over-engineering freni | Faydalı |
 | `caveman` | plugin | Kısa cevap, token tasarrufu; kodu değil konuşmayı etkiler. "normal mode" ponytail'i de kapatır (**kurulu değil**) | Duruma göre |
 | `superpowers` | plugin | Beyin fırtınası → plan → uygulama akışı, TDD ve hata ayıklama disiplini | Duruma göre |
 | `feature-dev` | plugin | Büyük, çok dosyalı özellik geliştirme | Duruma göre |
 | `mattpocock-skills` | plugin | tdd, diagnosing-bugs, grilling | Duruma göre |
-| `claude-code-setup` | plugin | Yeni projede bir kez otomasyon önerisi | Duruma göre |
-| `frontend-design` | plugin | Arayüz yaparken tasarım yönlendirmesi | Duruma göre |
 
 ### Kurulum
 ```bash
 # Resmi marketplace (claude-plugins-official, varsayılan ekli)
-for p in rust-analyzer-lsp gopls-lsp commit-commands pr-review-toolkit \
-         claude-security security-guidance hookify claude-md-management \
-         feature-dev mattpocock-skills claude-code-setup \
-         frontend-design; do
+for p in rust-analyzer-lsp gopls-lsp commit-commands claude-security \
+         security-guidance feature-dev mattpocock-skills; do
   claude plugin install $p@claude-plugins-official
 done
 
