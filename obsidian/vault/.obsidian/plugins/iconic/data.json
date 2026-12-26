@@ -1,0 +1,48 @@
+{
+  "biggerIcons": "mobile",
+  "clickableIcons": "desktop",
+  "showAllFileIcons": true,
+  "showAllFolderIcons": true,
+  "minimalFolderIcons": false,
+  "showItemName": "desktop",
+  "biggerSearchResults": "mobile",
+  "maxSearchResults": 50,
+  "colorPicker1": "list",
+  "colorPicker2": "rgb",
+  "uncolorHover": true,
+  "uncolorDrag": true,
+  "uncolorSelect": true,
+  "uncolorQuick": true,
+  "rememberDeletedItems": true,
+  "dialogState": {
+    "iconMode": true,
+    "emojiMode": true,
+    "rulePage": "file"
+  },
+  "appIcons": {},
+  "tabIcons": {},
+  "fileIcons": {
+    "01 - Works": {
+      "icon": "🙂‍↕️"
+    },
+    "01 - Works/Kubernetes": {
+      "icon": "lucide-ship-wheel",
+      "color": "blue"
+    },
+    "01 - Works/Linux": {
+      "icon": "🐧"
+    },
+    "02 - Notlar": {
+      "icon": "🗒️"
+    },
+    "Homepage.md": {
+      "icon": "lucide-home"
+    }
+  },
+  "bookmarkIcons": {},
+  "tagIcons": {},
+  "propertyIcons": {},
+  "ribbonIcons": {},
+  "fileRules": [],
+  "folderRules": []
+}

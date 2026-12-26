@@ -1,0 +1,19 @@
+filters:
+  and:
+    - categories.contains(link("Example"))
+    - '!file.name.contains("Template")'
+properties:
+  file.name:
+    displayName: Name
+  note.created:
+    displayName: Created
+views:
+  - type: table
+    name: Example
+    order:
+      - file.name
+      - tags
+      - created
+    sort:
+      - property: file.name
+        direction: ASC

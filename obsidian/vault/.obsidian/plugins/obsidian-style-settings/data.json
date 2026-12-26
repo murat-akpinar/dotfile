@@ -1,0 +1,10 @@
+{
+  "catppuccin-icon-styles@@ctp-icon-hide": false,
+  "catppuccin-interface-styles@@ctp-bold-folder-title": true,
+  "catppuccin-theme-settings@@catppuccin-theme-dark": "ctp-macchiato",
+  "catppuccin-tag-styles@@ctp-tag-pill": false,
+  "catppuccin-theme-settings@@catppuccin-theme-accents": "ctp-full-palette",
+  "anuppuccin-theme-settings@@anuppuccin-theme-dark": "ctp-mocha",
+  "anuppuccin-theme-settings@@anuppuccin-theme-accents": "ctp-accent-lavender",
+  "anuppuccin-theme-settings@@anp-layout-select": "anp-border-layout"
+}
