@@ -7,7 +7,7 @@
 | `starship/` | Starship prompt ayarları — `starship.toml` genel, `garuda.toml` Garuda varyantı, `catppuccin.toml` Catppuccin teması |
 | `fastfetch/` | Fastfetch ayarları (distro bağımsız) |
 | `neofetch/` | Neofetch ayarları (distro bağımsız) |
-| `windows/` | Windows'a özel ayarlar (PowerShell profili, Windows Terminal) |
+| `windows/` | Windows'a özel ayarlar (Smooth, PowerShell profili, Windows Terminal) |
 | `garuda-linux/` | Garuda Linux / KDE'ye özel ayarlar |
 | `hyprland/` | Hyprland masaüstü ortamına özel ayarlar |
 | `tmux/` | tmux yapılandırması ve tek akorlu kısayollar (fish bind taşımaları dahil) |

@@ -1,0 +1,118 @@
+[general]
+language = "auto"
+name = ""
+size = "normal"
+replace_taskbar = true
+win_key = true
+alt_tab = true
+media_keys = true
+clips_key = true
+clock = "auto"
+week_starts_monday = true
+welcomed = true
+updates = true
+
+[look]
+theme = "dark"
+glass = "live"
+tint = 0.5531579
+accent = ""
+font = ""
+style = "springy"
+speed = "normal"
+marquee = true
+album_colour = true
+
+[bar]
+edge = "bottom"
+order = [
+    "memory",
+    "cpu",
+    "network",
+    "pill",
+    "apps",
+    "ai",
+    "github",
+    "status",
+]
+all_screens = true
+apps_on = "everywhere"
+floating_panels = false
+hide = "covered"
+reserve_space = true
+icon_size = 26.0
+magnify = true
+middle_click_closes = false
+labels = true
+disk = "free"
+hidden_apps = []
+start_pins = [
+    "F0DC299D809B9700",
+    "shadi.Glint-FileExplorer_hbph6h7hvqyst!Glint",
+    "MSTeams_8wekyb3d8bbwe!MSTeams",
+    "md.obsidian",
+    "ASC.Documents.5",
+    '{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\Steam\steam.exe',
+    "SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify",
+    "Microsoft.WindowsTerminal_8wekyb3d8bbwe!App",
+    "Microsoft.VisualStudioCode",
+    'C:\Users\shyuuhei\AppData\Local\Programs\herdr-app\herdr-app.exe',
+    'C:\Users\shyuuhei\AppData\Local\Programs\Smooth\smooth.exe',
+    '{6D809377-6AF0-444B-8957-A3773F02200E}\Sublime Text\sublime_text.exe',
+]
+tray_pins = []
+
+[bar.icons]
+
+[home]
+media = true
+timer = true
+stash = true
+todo = true
+notifications = true
+calendar = true
+focus_minutes = 25
+
+[weather]
+units = "celsius"
+
+[weather.town]
+name = "Ankara"
+region = "Ankara, Türkiye"
+lat = 39.91987
+lon = 32.85427
+
+[search]
+engine = "google"
+files = true
+recent = true
+all_apps = true
+
+[alerts]
+do_not_disturb = false
+in_pill = true
+codes = true
+seconds = 6
+agents = "off"
+shots = true
+muted = []
+
+[games]
+step_aside = true
+exes = []
+
+[feeds]
+github = "murat-akpinar"
+calendars = []
+clipboard = true
+
+[ai]
+t3 = true
+codex = true
+sources = []
+number = "fullest"
+count = "left"
+detail = "rings"
+warn = true
+
+[ai.accounts]
