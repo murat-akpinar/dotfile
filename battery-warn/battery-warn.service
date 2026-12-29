@@ -1,0 +1,6 @@
+[Unit]
+Description=Low battery warning
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/battery-warn

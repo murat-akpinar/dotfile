@@ -1,0 +1,9 @@
+#!/bin/sh
+# Pil esigin altindaysa ve sarj olmuyorsa uyar (critical = DND'yi deler).
+# Test: BAT=/sahte/dizin battery-warn
+BAT=${BAT:-/sys/class/power_supply/BAT0}
+LIMIT=${LIMIT:-10}
+pct=$(cat "$BAT/capacity") && status=$(cat "$BAT/status") || exit 1
+[ "$status" = Discharging ] && [ "$pct" -le "$LIMIT" ] || exit 0
+notify-send -u critical -i battery-caution "Pil %$pct" "Şarja tak!"
+paplay /usr/share/sounds/freedesktop/stereo/alarm-clock-elapsed.oga

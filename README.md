@@ -12,6 +12,7 @@
 | `hyprland/` | Hyprland masaüstü ortamına özel ayarlar |
 | `tmux/` | tmux yapılandırması ve tek akorlu kısayollar (fish bind taşımaları dahil) |
 | `tlp/` | TLP pil/güç ayarları (ThinkPad şarj eşiği %75-80, CPU profilleri) |
+| `battery-warn/` | Pil %10 altına inince şarja takana kadar tekrarlayan bildirim ve alarm (systemd user timer) |
 | `herdr/` | Herdr pencere düzeni — space → terminal ağacı olan sol menü, Cascadia fontu, Catppuccin Mocha renkleri (`install.sh` ile kurulur) |
 | `docs/` | Notlar ve tek satırlık scriptler |
 
