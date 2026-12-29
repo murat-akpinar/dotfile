@@ -204,7 +204,7 @@ cd ~/yeni-projem && claude
 
 ## Claude Code Plugin Listesi
 
-Bu PC'de kurulu olanların birebir listesi (2026-12-26); tek istisna `caveman`, henüz kurulu değil.
+Bu PC'de kurulu olanların birebir listesi (2026-12-29); tek istisna `caveman`, henüz kurulu değil.
 
 Kurulu ama kapalı: `gopls-lsp`, `commit-commands`. Açmak için `claude plugin enable <isim>@<marketplace>`.
 
@@ -216,6 +216,7 @@ Kurulu ama kapalı: `gopls-lsp`, `commit-commands`. Açmak için `claude plugin 
 | `claude-security` | plugin | Tüm repo güvenlik taraması | Şart |
 | `security-guidance` | plugin | Kod yazarken güvenlik uyarısı (hook) | Şart |
 | `security-audit` | skill | Güvenlik sorularına rehberlik, istenirse tam audit/pentest raporu (`~/.claude/skills`) | Duruma göre |
+| `pano` | mod (kendi yazdığım) | Prompt üstünde arka plan görevleri; kube context, push bekleyen commit, disk, `target/` ve core dump uyarısı (`~/.claude/skills/pano`) | Faydalı |
 | `ponytail` | plugin | Over-engineering freni | Faydalı |
 | `caveman` | plugin | Kısa cevap, token tasarrufu; kodu değil konuşmayı etkiler. "normal mode" ponytail'i de kapatır (**kurulu değil**) | Duruma göre |
 | `superpowers` | plugin | Beyin fırtınası → plan → uygulama akışı, TDD ve hata ayıklama disiplini | Duruma göre |
