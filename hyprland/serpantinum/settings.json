@@ -93,7 +93,7 @@
       "suspend": {
         "id": "suspend",
         "timeout": 600,
-        "enabled": true,
+        "enabled": false,
         "respectInhibitors": true,
         "mprisInhibit": true,
         "command": "",
